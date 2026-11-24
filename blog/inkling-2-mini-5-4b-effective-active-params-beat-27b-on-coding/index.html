@@ -1,0 +1,173 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Robin 的个人作品集与技术博客，展示全栈项目与开发笔记。"><meta name="robots" content="index, follow"><!-- Canonical & hreflang --><link rel="canonical" href="https://robin-2016.github.io/blog/inkling-2-mini-5-4b-effective-active-params-beat-27b-on-coding/"><link rel="alternate" hreflang="zh" href="https://robin-2016.github.io/blog/inkling-2-mini-5-4b-effective-active-params-beat-27b-on-coding/"><link rel="alternate" hreflang="en" href="https://robin-2016.github.io/en/blog/inkling-2-mini-5-4b-effective-active-params-beat-27b-on-coding/"><link rel="alternate" hreflang="x-default" href="https://robin-2016.github.io/blog/inkling-2-mini-5-4b-effective-active-params-beat-27b-on-coding/"><!-- Open Graph --><meta property="og:type" content="website"><meta property="og:url" content="https://robin-2016.github.io/blog/inkling-2-mini-5-4b-effective-active-params-beat-27b-on-coding/"><meta property="og:title" content="inkling-2-mini-5-4b-effective-active-params-beat-27b-on-coding — Robin"><meta property="og:description" content="Robin 的个人作品集与技术博客，展示全栈项目与开发笔记。"><meta property="og:image" content="https://robin-2016.github.io/favicon.svg"><meta property="og:site_name" content="Robin"><meta property="og:locale" content="zh_CN"><!-- Twitter Card --><meta name="twitter:card" content="summary"><meta name="twitter:title" content="inkling-2-mini-5-4b-effective-active-params-beat-27b-on-coding — Robin"><meta name="twitter:description" content="Robin 的个人作品集与技术博客，展示全栈项目与开发笔记。"><meta name="twitter:image" content="https://robin-2016.github.io/favicon.svg"><!-- Icons --><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><!-- JSON-LD --><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Robin","url":"https://robin-2016.github.io","description":"Robin's personal portfolio and dev notes.","author":{"@type":"Person","name":"Robin","url":"https://robin-2016.github.io","sameAs":["https://github.com/robin-2016"]}}</script><title>inkling-2-mini-5-4b-effective-active-params-beat-27b-on-coding — Robin</title><style>.post-header[data-astro-cid-tldeq5d5]{border-bottom:var(--rule-thick) solid var(--ink);padding:24px 24px 20px}.post-meta[data-astro-cid-tldeq5d5]{flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px;display:flex}.post-title[data-astro-cid-tldeq5d5]{letter-spacing:-.5px;margin-bottom:12px;font-size:clamp(22px,4vw,32px);font-weight:900;line-height:1.25}.post-tags[data-astro-cid-tldeq5d5]{flex-wrap:wrap;gap:6px;display:flex}.post-body[data-astro-cid-tldeq5d5]{grid-template-columns:1fr 200px;display:grid}.post-content[data-astro-cid-tldeq5d5]{border-right:var(--rule-thin) solid var(--gray-light);color:#333;min-width:0;padding:28px 24px;font-size:16px;line-height:1.8}.post-content[data-astro-cid-tldeq5d5] h2,.post-content[data-astro-cid-tldeq5d5] h3{border-left:2.5px solid var(--accent);margin:32px 0 12px;padding-left:10px;font-size:18px;font-weight:800}.post-content[data-astro-cid-tldeq5d5] h3{font-size:16px}.post-content[data-astro-cid-tldeq5d5] p{margin-bottom:16px}.post-content[data-astro-cid-tldeq5d5] ul,.post-content[data-astro-cid-tldeq5d5] ol{margin-bottom:16px;padding-left:24px}.post-content[data-astro-cid-tldeq5d5] li{margin-bottom:6px}.post-content[data-astro-cid-tldeq5d5] pre{background:#f4f4f4;border-radius:2px;margin:20px 0;padding:16px;font-size:14px;overflow-x:auto}.post-content[data-astro-cid-tldeq5d5] code{background:#f4f4f4;border-radius:2px;padding:1px 5px;font-size:14px}.post-content[data-astro-cid-tldeq5d5] pre code{background:0 0;padding:0}.post-content[data-astro-cid-tldeq5d5] img{border:var(--rule-thin) solid var(--gray-light);max-width:100%;margin:20px auto}.post-content[data-astro-cid-tldeq5d5] blockquote{border-left:3px solid var(--accent);color:var(--gray);margin:20px 0;padding-left:16px}.post-content[data-astro-cid-tldeq5d5] a{border-bottom:1px solid var(--ink)}.post-sidebar[data-astro-cid-tldeq5d5]{padding:28px 20px}.sidebar-block[data-astro-cid-tldeq5d5]{margin-bottom:24px}.sidebar-label[data-astro-cid-tldeq5d5]{letter-spacing:2px;color:var(--gray);margin-bottom:8px;font-size:10px}.sidebar-author[data-astro-cid-tldeq5d5]{margin-bottom:2px;font-size:14px;font-weight:800}.sidebar-author-desc[data-astro-cid-tldeq5d5]{color:var(--gray);font-size:12px}.sidebar-tags[data-astro-cid-tldeq5d5]{flex-direction:column;gap:6px;display:flex}.sidebar-tag[data-astro-cid-tldeq5d5]{font-size:13px;font-weight:600}.post-nav[data-astro-cid-tldeq5d5]{border-top:var(--rule-thick) solid var(--ink);justify-content:space-between;gap:16px;padding:16px 24px;display:flex}.post-nav-link[data-astro-cid-tldeq5d5]{border-bottom:1px solid var(--ink);font-size:13px;font-weight:700}.post-nav-next[data-astro-cid-tldeq5d5]{text-align:right;margin-left:auto}@media (width<=768px){.post-body[data-astro-cid-tldeq5d5]{grid-template-columns:1fr}.post-header[data-astro-cid-tldeq5d5]{padding:16px}.post-content[data-astro-cid-tldeq5d5]{padding:20px 16px}.post-sidebar[data-astro-cid-tldeq5d5]{border-top:var(--rule-thin) solid var(--gray-light)}.post-nav[data-astro-cid-tldeq5d5]{flex-wrap:wrap;padding:12px 16px}.post-nav-next[data-astro-cid-tldeq5d5]{text-align:left;margin-left:0}}
+.site-nav[data-astro-cid-wpvy4v7s]{border-bottom:var(--rule-thick) solid var(--ink);justify-content:space-between;align-items:center;padding:12px 24px;display:flex}.site-logo[data-astro-cid-wpvy4v7s]{letter-spacing:3px;color:var(--ink);font-size:14px;font-weight:900}.nav-right[data-astro-cid-wpvy4v7s]{align-items:center;display:flex}.nav-links[data-astro-cid-wpvy4v7s]{display:flex}.lang-switch[data-astro-cid-wpvy4v7s]{margin-left:16px;border-left:var(--rule-thin) solid var(--ink)!important}@media (width<=480px){.site-nav[data-astro-cid-wpvy4v7s]{padding:10px 16px}.nav-links[data-astro-cid-wpvy4v7s] a[data-astro-cid-wpvy4v7s]{padding:4px 10px;font-size:10px}.lang-switch[data-astro-cid-wpvy4v7s]{margin-left:8px}}@media (width<=360px){.site-nav[data-astro-cid-wpvy4v7s]{padding:10px 12px}.nav-links[data-astro-cid-wpvy4v7s] a[data-astro-cid-wpvy4v7s]{padding:4px 7px;font-size:10px}.lang-switch[data-astro-cid-wpvy4v7s]{margin-left:6px}}.site-footer[data-astro-cid-jo6i4kqk]{background:var(--ink);justify-content:space-between;align-items:center;padding:14px 24px;display:flex}.copy[data-astro-cid-jo6i4kqk]{color:#ffffff4d;font-size:12px}.motto[data-astro-cid-jo6i4kqk]{color:var(--accent);font-size:12px;font-weight:700}:root{--ink:#0a2540;--accent:#f8c400;--bg:#fff;--bg-warm:#fafaf8;--gray:#888;--gray-light:#eee;--white:#fff;--rule-thick:2.5px;--rule-grid:1.5px;--rule-thin:1px;--font-body:system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif}*,:before,:after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px}body{font-family:var(--font-body);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.6}img{max-width:100%;height:auto;display:block}a{color:inherit;text-decoration:none}.text-meta{letter-spacing:.08em;color:var(--gray);font-size:11px;font-weight:700}.text-label{letter-spacing:.05em;color:var(--gray);font-size:12px}.tag{letter-spacing:.06em;padding:2px 8px;font-size:11px;font-weight:800;line-height:1.6;display:inline-block}.tag-accent{background:var(--accent);color:var(--ink)}.tag-ink{background:var(--ink);color:var(--white)}.tag-outline{border:var(--rule-thin) solid var(--ink);color:var(--ink);font-size:11px;font-weight:700;display:inline-block}.tag-outline.active{background:var(--ink);color:var(--white)}.box-btn{border:var(--rule-thin) solid var(--ink);color:var(--ink);letter-spacing:.06em;cursor:pointer;background:0 0;padding:4px 14px;font-size:11px;font-weight:700;transition:background .15s,color .15s;display:inline-block}.box-btn+.box-btn{border-left:none}.box-btn:hover,.box-btn.active,.box-btn-solid{background:var(--ink);color:var(--white)}.box-btn-solid:hover{opacity:.85}.rule-thick{height:var(--rule-thick);background:var(--ink)}.rule-thin{height:var(--rule-thin);background:var(--gray-light)}.site-wrapper{flex-direction:column;min-height:100vh;display:flex}.site-main{flex:1}.breadcrumb{border-bottom:var(--rule-thin) solid var(--gray-light);align-items:center;gap:8px;padding:10px 24px;font-size:12px;display:flex}.breadcrumb .sep{color:var(--gray-light)}.breadcrumb .cur{font-weight:700}@media (width<=768px){.hide-mobile{display:none}.breadcrumb{padding:8px 16px}}
+</style></head><body><div class="site-wrapper"><nav class="site-nav" data-astro-cid-wpvy4v7s><a href="/" class="site-logo" data-astro-cid-wpvy4v7s>ROBIN</a><div class="nav-right" data-astro-cid-wpvy4v7s><div class="nav-links" data-astro-cid-wpvy4v7s><a href="/" class="box-btn" data-astro-cid-wpvy4v7s>产品</a><a href="/blog" class="box-btn active" data-astro-cid-wpvy4v7s>博客</a><a href="/about" class="box-btn" data-astro-cid-wpvy4v7s>关于</a></div><a href="/en/blog/inkling-2-mini-5-4b-effective-active-params-beat-27b-on-coding/" class="lang-switch box-btn" data-other-lang="en" data-astro-cid-wpvy4v7s>EN</a></div></nav><script type="module">document.querySelector(`.lang-switch`)?.addEventListener(`click`,e=>{let t=e.currentTarget;localStorage.setItem(`robin-lang`,t.dataset.otherLang??`zh`)});</script><main class="site-main"><div class="breadcrumb" data-astro-cid-tldeq5d5><a href="/blog" data-astro-cid-tldeq5d5>博客</a><span class="sep" data-astro-cid-tldeq5d5>/</span><span class="cur" data-astro-cid-tldeq5d5>AI</span></div><div class="post-header" data-astro-cid-tldeq5d5><div class="post-meta" data-astro-cid-tldeq5d5><span class="tag tag-ink" data-astro-cid-tldeq5d5>AI</span><span class="text-meta" data-astro-cid-tldeq5d5>2026 / 11 / 23</span><span class="text-meta" data-astro-cid-tldeq5d5>约 12 分钟阅读</span></div><h1 class="post-title" data-astro-cid-tldeq5d5>inkling-2-mini-5-4b-effective-active-params-beat-27b-on-coding</h1><div class="post-tags" data-astro-cid-tldeq5d5><span class="tag-outline" data-astro-cid-tldeq5d5>开源模型</span><span class="tag-outline" data-astro-cid-tldeq5d5>MoE</span><span class="tag-outline" data-astro-cid-tldeq5d5>本地部署</span></div></div><div class="post-body" data-astro-cid-tldeq5d5><article class="post-content" data-astro-cid-tldeq5d5><h1 id="inkling-2-mini有效激活-54b多项编程分数超过-27b">Inkling 2 Mini：有效激活 5.4B，多项编程分数超过 27B</h1>
+<p><img src="/assets/images/inkling-2-mini-5-4b-effective-active-params-beat-27b-on-coding-summary.png" alt="知识点总结"></p>
+<p>5.4B 有效激活，多项编程基准压过 27B 稠密模型。</p>
+<h2 id="摘要">摘要</h2>
+<p>Thinking Machines Lab 开源的多模态 MoE 模型 Inkling 2 Mini，总参数 26.4B，有效激活 5.4B，上下文 1M，Apache 2.0 许可。官方自报多项编程基准超过 Qwen3.8-27B，4-bit 量化约 17GB，可在本地跑。</p>
+<h2 id="它是什么">它是什么</h2>
+<p>Inkling 2 Mini 由 Thinking Machines Lab 于 2026 年 11 月 20 日发布，是一个能读文本和图片、输出文本的通用多模态模型，定位是开发者用的 agent、编程助手、聊天和 RAG 底座。权重完全开放，许可证是 Apache 2.0，可以直接微调、集成进自己的产品。</p>
+<p>几个关键规格：</p>
+<ul>
+<li>总参数 26.4B，每个 token 激活 3.4B 参数</li>
+<li>24 层 decoder-only 结构，每层有 128 个专家，每个 token 路由到其中 8 个</li>
+<li>上下文最长 1M tokens</li>
+<li>图片每边 40px 到 4096px 效果最佳</li>
+<li>官方检查点约 20GB，混合 NVFP4 与 MXFP8 精度</li>
+</ul>
+<h2 id="核心看点让中间层跑三遍">核心看点：让中间层“跑三遍”</h2>
+<p>它最特别的地方是“循环 Transformer”。24 层权重里，中间 12 层共享同一套权重，每个 token 要连续跑 3 遍。这样一来，24 层权重相当于 48 次层计算。</p>
+<p>好处是用很少的存储换更多的计算。官方的算法是：每多跑一遍循环，大约增加 1.0B 的有效激活参数，三遍下来，每个 token 的有效激活是 5.4B。所以你会看到两个数字：3.4B 是权重意义上的激活，5.4B 是算上循环之后的有效激活。</p>
+<p>代价也写在模型卡里：每个 token 的算力比“激活参数”这个数字暗示的更高。官方还说，这是他们发布的第一个循环模型，本地运行时对它的支持还很新，速度因运行时和硬件而异。</p>
+<h2 id="成绩单编程和-agent-强也有输的地方">成绩单：编程和 agent 强，也有输的地方</h2>
+<p>下面的数据来自官方模型卡，是 Thinking Machines 自己公布的评测，对手是 Qwen3.8-27B（27B 稠密模型）。读的时候记得这是厂商自报，不是第三方复现。</p>
+<table>
+<thead>
+<tr>
+<th>基准</th>
+<th>Inkling 2 Mini</th>
+<th>Qwen3.8-27B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SWEBench Pro v2 (Hard)</td>
+<td>77.9%</td>
+<td>73.8%</td>
+</tr>
+<tr>
+<td>DeepSWE v1.1</td>
+<td>48.2%</td>
+<td>42.2%</td>
+</tr>
+<tr>
+<td>SWEBench Verified（bash only）</td>
+<td>79.2%</td>
+<td>77.8%</td>
+</tr>
+<tr>
+<td>Vibe Code Bench v1.1</td>
+<td>77.9%</td>
+<td>64.9%</td>
+</tr>
+<tr>
+<td>BrowseComp（带 compaction）</td>
+<td>79.0%</td>
+<td>61.6%</td>
+</tr>
+<tr>
+<td>MCP Atlas</td>
+<td>82.7%</td>
+<td>77.3%</td>
+</tr>
+<tr>
+<td>Terminal Bench v2.1</td>
+<td>71.6%</td>
+<td>73.0%</td>
+</tr>
+<tr>
+<td>MMMU Pro</td>
+<td>74.9%</td>
+<td>76.3%</td>
+</tr>
+<tr>
+<td>AA-Omniscience 非幻觉率</td>
+<td>63.4%</td>
+<td>71.4%</td>
+</tr>
+</tbody>
+</table>
+<p>读表有三点：</p>
+<ol>
+<li><strong>编程和搜索类任务是强项。</strong> 前六行它都领先，其中 Vibe Code Bench 高出 13 个百分点，BrowseComp 高出 17 个百分点。</li>
+<li><strong>并不是全面碾压。</strong> Terminal Bench v2.1、MMMU Pro 都略低于 Qwen3.8-27B，AutomationBench 和 GDPVal-AA 等几项也落后。</li>
+<li><strong>事实可靠性是短板。</strong> 非幻觉率 63.4%，低于 Qwen3.8-27B 的 71.4%，官方也承认它比更大的模型更容易“自信地说错”。</li>
+</ol>
+<p>另外值得一提的是安全相关的内部指标：越低越好的“破坏性操作”一项，它是 10.2%，Qwen3.8-27B 是 35.2%。不过这是官方内部评测，参考即可。</p>
+<h2 id="本地怎么跑">本地怎么跑</h2>
+<p>官方给的硬件建议很直接：一台 NVIDIA DGX Spark，或者 32GB 及以上内存的 Apple 芯片设备（MacBook、Mac mini、Mac Studio），其他 GPU 建议 32GB 以上显存。这是针对约 20GB 的原始检查点。</p>
+<p>内存不够，就用 Unsloth 发布的 GGUF 量化版。它给出的量化清单如下（KLD 越低越接近全精度，“同 top token”越高越接近全精度的输出）：</p>
+<table>
+<thead>
+<tr>
+<th>量化</th>
+<th>大小</th>
+<th>平均 KLD</th>
+<th>同 top token</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UD-IQ1_S</td>
+<td>7.76 GB</td>
+<td>0.0911</td>
+<td>89.4%</td>
+</tr>
+<tr>
+<td>UD-Q2_K_XL</td>
+<td>9.14 GB</td>
+<td>0.0595</td>
+<td>91.6%</td>
+</tr>
+<tr>
+<td>UD-IQ3_XXS</td>
+<td>11.66 GB</td>
+<td>0.0269</td>
+<td>94.7%</td>
+</tr>
+<tr>
+<td>UD-Q3_K_XL</td>
+<td>13.63 GB</td>
+<td>0.0174</td>
+<td>96.3%</td>
+</tr>
+<tr>
+<td>UD-Q4_K_M</td>
+<td>16.61 GB</td>
+<td>0.0108</td>
+<td>97.9%</td>
+</tr>
+<tr>
+<td>UD-Q4_K_XL（推荐）</td>
+<td>17.63 GB</td>
+<td>0.0107</td>
+<td>98.0%</td>
+</tr>
+<tr>
+<td>UD-Q8_K_XL（全精度基准）</td>
+<td>22.87 GB</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Unsloth 给的内存需求（内存加显存，或统一内存）大致是：1-bit 9GB，2-bit 10 到 11GB，3-bit 13 到 15GB，4-bit 17 到 18GB，8-bit 24GB。长上下文、图片输入都会额外占内存，视觉投影器还要多下载 639MB。</p>
+<p>从表里能看出一个规律：4-bit 之后质量几乎不再提升（Q4_K_M 到 Q4_K_XL 只差 0.0001 的 KLD），而从 3-bit 往下掉得很快。有 18GB 以上空间，直接选 Q4_K_XL 最划算。</p>
+<h3 id="上手步骤">上手步骤</h3>
+<ol>
+<li>安装 Unsloth Desktop（支持 macOS、Windows、Linux），或使用支持“循环层”和“每专家 NVFP4 缩放”的 llama.cpp 构建。</li>
+<li>在 Chat 的模型选择里搜索 Inkling 2 Mini，选中 Unsloth 的 GGUF 仓库，下载适合自己内存的量化版本。</li>
+<li>按 Unsloth 的推荐采样设置：temperature 1.0、top-p 1.0、top-k 0、min-p 0.0。</li>
+<li>下载完成后选中模型开始对话；需要对外提供接口，可以用 Unsloth API 把它当本地服务跑。</li>
+</ol>
+<p>Unsloth 在 11 月 23 日的更新里提到，它的解码速度比主线 llama.cpp 最高快 1.9 倍，量化文件也已更新，主线 llama.cpp 现在可以直接加载。</p>
+<h2 id="面向人群">面向人群</h2>
+<ul>
+<li>想在 Mac 或单卡上跑一个能写代码、能当 agent 的开源模型的开发者</li>
+<li>需要 Apache 2.0 许可、要做微调或商用集成的团队</li>
+<li>关注 MoE 与循环结构的研究者：官方也支持用 Miles、SkyRL 做后训练</li>
+</ul>
+<h2 id="先看这几条限制">先看这几条限制</h2>
+<p>官方模型卡自己列了不少局限，其中有几条对中文读者很关键：</p>
+<ul>
+<li><strong>中文质量打折。</strong> 官方在中文测试里观察到“措辞生硬、中英混杂”。想拿它写中文内容，需要自己实测。</li>
+<li><strong>容易陷入重复推理。</strong> 调试代码时可能反复检查自己的工作却没有进展，官方建议限制输出 token 和 agent 轮数。</li>
+<li><strong>agent 不够稳。</strong> 它可能不经确认就删除或覆盖文件，也可能不准确地汇报结果。官方建议在沙箱里跑，破坏性操作要人工确认。</li>
+<li><strong>知识型问题更容易错。</strong> 事实回忆类任务上它不如更大的 Inkling 2 Small。</li>
+</ul>
+<h2 id="我的看法">我的看法</h2>
+<p>它的价值不在“全面最强”，而在把编程和 agent 能力压进了一个本地可以跑的体量：激活参数只有 5.4B，量化后 17GB 左右，就在多项编程和搜索基准上追平甚至超过 27B 的稠密模型。同时，中文弱、爱循环、会误删文件，这几条也都是日常使用里最容易踩的坑。</p>
+<p>先把基准当参考，再用自己的代码库跑一遍，比盯着榜单靠谱。</p>
+<p>模型地址：huggingface.co/thinkingmachines/Inkling-2-Mini</p>
+<p>如果你有一台 32GB 的 Mac，你会先拿它来写代码，还是先试试它的中文？</p>
+</article><aside class="post-sidebar" data-astro-cid-tldeq5d5><div class="sidebar-block" data-astro-cid-tldeq5d5><p class="sidebar-label" data-astro-cid-tldeq5d5>Robin</p><p class="sidebar-author" data-astro-cid-tldeq5d5>Robin</p><p class="sidebar-author-desc" data-astro-cid-tldeq5d5>自由职业者</p></div><div class="sidebar-block" data-astro-cid-tldeq5d5><p class="sidebar-label" data-astro-cid-tldeq5d5>标签</p><div class="sidebar-tags" data-astro-cid-tldeq5d5><span class="sidebar-tag" data-astro-cid-tldeq5d5>开源模型</span><span class="sidebar-tag" data-astro-cid-tldeq5d5>MoE</span><span class="sidebar-tag" data-astro-cid-tldeq5d5>本地部署</span></div></div></aside></div><div class="post-nav" data-astro-cid-tldeq5d5><a href="/blog/pixelfx-244-game-pixel-effects-written-as-code" class="post-nav-link post-nav-prev" data-astro-cid-tldeq5d5>← 上一篇 pixelfx-244-game-pixel-effects-written-as-code</a></div></main><footer class="site-footer" data-astro-cid-jo6i4kqk><span class="copy" data-astro-cid-jo6i4kqk>© 2026 Robin</span><span class="motto" data-astro-cid-jo6i4kqk>总想折腾点啥</span></footer></div><!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;301821033df444ba9b9ca9ac69fdc4ca&quot;}"></script><!-- End Cloudflare Web Analytics --></body></html>
