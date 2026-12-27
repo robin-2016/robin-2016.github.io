@@ -1,0 +1,145 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Robin 的个人作品集与技术博客，展示全栈项目与开发笔记。"><meta name="robots" content="index, follow"><!-- Canonical & hreflang --><link rel="canonical" href="https://robin-2016.github.io/blog/remove-linux-and-run-llm-directly-on-hardware/"><link rel="alternate" hreflang="zh" href="https://robin-2016.github.io/blog/remove-linux-and-run-llm-directly-on-hardware/"><link rel="alternate" hreflang="en" href="https://robin-2016.github.io/en/blog/remove-linux-and-run-llm-directly-on-hardware/"><link rel="alternate" hreflang="x-default" href="https://robin-2016.github.io/blog/remove-linux-and-run-llm-directly-on-hardware/"><!-- Open Graph --><meta property="og:type" content="website"><meta property="og:url" content="https://robin-2016.github.io/blog/remove-linux-and-run-llm-directly-on-hardware/"><meta property="og:title" content="remove-linux-and-run-llm-directly-on-hardware — Robin"><meta property="og:description" content="Robin 的个人作品集与技术博客，展示全栈项目与开发笔记。"><meta property="og:image" content="https://robin-2016.github.io/favicon.svg"><meta property="og:site_name" content="Robin"><meta property="og:locale" content="zh_CN"><!-- Twitter Card --><meta name="twitter:card" content="summary"><meta name="twitter:title" content="remove-linux-and-run-llm-directly-on-hardware — Robin"><meta name="twitter:description" content="Robin 的个人作品集与技术博客，展示全栈项目与开发笔记。"><meta name="twitter:image" content="https://robin-2016.github.io/favicon.svg"><!-- Icons --><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><!-- JSON-LD --><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Robin","url":"https://robin-2016.github.io","description":"Robin's personal portfolio and dev notes.","author":{"@type":"Person","name":"Robin","url":"https://robin-2016.github.io","sameAs":["https://github.com/robin-2016"]}}</script><title>remove-linux-and-run-llm-directly-on-hardware — Robin</title><style>.post-header[data-astro-cid-tldeq5d5]{border-bottom:var(--rule-thick) solid var(--ink);padding:24px 24px 20px}.post-meta[data-astro-cid-tldeq5d5]{flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px;display:flex}.post-title[data-astro-cid-tldeq5d5]{letter-spacing:-.5px;margin-bottom:12px;font-size:clamp(22px,4vw,32px);font-weight:900;line-height:1.25}.post-tags[data-astro-cid-tldeq5d5]{flex-wrap:wrap;gap:6px;display:flex}.post-body[data-astro-cid-tldeq5d5]{grid-template-columns:1fr 200px;display:grid}.post-content[data-astro-cid-tldeq5d5]{border-right:var(--rule-thin) solid var(--gray-light);color:#333;min-width:0;padding:28px 24px;font-size:16px;line-height:1.8}.post-content[data-astro-cid-tldeq5d5] h2,.post-content[data-astro-cid-tldeq5d5] h3{border-left:2.5px solid var(--accent);margin:32px 0 12px;padding-left:10px;font-size:18px;font-weight:800}.post-content[data-astro-cid-tldeq5d5] h3{font-size:16px}.post-content[data-astro-cid-tldeq5d5] p{margin-bottom:16px}.post-content[data-astro-cid-tldeq5d5] ul,.post-content[data-astro-cid-tldeq5d5] ol{margin-bottom:16px;padding-left:24px}.post-content[data-astro-cid-tldeq5d5] li{margin-bottom:6px}.post-content[data-astro-cid-tldeq5d5] pre{background:#f4f4f4;border-radius:2px;margin:20px 0;padding:16px;font-size:14px;overflow-x:auto}.post-content[data-astro-cid-tldeq5d5] code{background:#f4f4f4;border-radius:2px;padding:1px 5px;font-size:14px}.post-content[data-astro-cid-tldeq5d5] pre code{background:0 0;padding:0}.post-content[data-astro-cid-tldeq5d5] img{border:var(--rule-thin) solid var(--gray-light);max-width:100%;margin:20px auto}.post-content[data-astro-cid-tldeq5d5] blockquote{border-left:3px solid var(--accent);color:var(--gray);margin:20px 0;padding-left:16px}.post-content[data-astro-cid-tldeq5d5] a{border-bottom:1px solid var(--ink)}.post-sidebar[data-astro-cid-tldeq5d5]{padding:28px 20px}.sidebar-block[data-astro-cid-tldeq5d5]{margin-bottom:24px}.sidebar-label[data-astro-cid-tldeq5d5]{letter-spacing:2px;color:var(--gray);margin-bottom:8px;font-size:10px}.sidebar-author[data-astro-cid-tldeq5d5]{margin-bottom:2px;font-size:14px;font-weight:800}.sidebar-author-desc[data-astro-cid-tldeq5d5]{color:var(--gray);font-size:12px}.sidebar-tags[data-astro-cid-tldeq5d5]{flex-direction:column;gap:6px;display:flex}.sidebar-tag[data-astro-cid-tldeq5d5]{font-size:13px;font-weight:600}.post-nav[data-astro-cid-tldeq5d5]{border-top:var(--rule-thick) solid var(--ink);justify-content:space-between;gap:16px;padding:16px 24px;display:flex}.post-nav-link[data-astro-cid-tldeq5d5]{border-bottom:1px solid var(--ink);font-size:13px;font-weight:700}.post-nav-next[data-astro-cid-tldeq5d5]{text-align:right;margin-left:auto}@media (width<=768px){.post-body[data-astro-cid-tldeq5d5]{grid-template-columns:1fr}.post-header[data-astro-cid-tldeq5d5]{padding:16px}.post-content[data-astro-cid-tldeq5d5]{padding:20px 16px}.post-sidebar[data-astro-cid-tldeq5d5]{border-top:var(--rule-thin) solid var(--gray-light)}.post-nav[data-astro-cid-tldeq5d5]{flex-wrap:wrap;padding:12px 16px}.post-nav-next[data-astro-cid-tldeq5d5]{text-align:left;margin-left:0}}
+.site-nav[data-astro-cid-wpvy4v7s]{border-bottom:var(--rule-thick) solid var(--ink);justify-content:space-between;align-items:center;padding:12px 24px;display:flex}.site-logo[data-astro-cid-wpvy4v7s]{letter-spacing:3px;color:var(--ink);font-size:14px;font-weight:900}.nav-right[data-astro-cid-wpvy4v7s]{align-items:center;display:flex}.nav-links[data-astro-cid-wpvy4v7s]{display:flex}.lang-switch[data-astro-cid-wpvy4v7s]{margin-left:16px;border-left:var(--rule-thin) solid var(--ink)!important}@media (width<=480px){.site-nav[data-astro-cid-wpvy4v7s]{padding:10px 16px}.nav-links[data-astro-cid-wpvy4v7s] a[data-astro-cid-wpvy4v7s]{padding:4px 10px;font-size:10px}.lang-switch[data-astro-cid-wpvy4v7s]{margin-left:8px}}@media (width<=360px){.site-nav[data-astro-cid-wpvy4v7s]{padding:10px 12px}.nav-links[data-astro-cid-wpvy4v7s] a[data-astro-cid-wpvy4v7s]{padding:4px 7px;font-size:10px}.lang-switch[data-astro-cid-wpvy4v7s]{margin-left:6px}}.site-footer[data-astro-cid-jo6i4kqk]{background:var(--ink);justify-content:space-between;align-items:center;padding:14px 24px;display:flex}.copy[data-astro-cid-jo6i4kqk]{color:#ffffff4d;font-size:12px}.motto[data-astro-cid-jo6i4kqk]{color:var(--accent);font-size:12px;font-weight:700}:root{--ink:#0a2540;--accent:#f8c400;--bg:#fff;--bg-warm:#fafaf8;--gray:#888;--gray-light:#eee;--white:#fff;--rule-thick:2.5px;--rule-grid:1.5px;--rule-thin:1px;--font-body:system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif}*,:before,:after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px}body{font-family:var(--font-body);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.6}img{max-width:100%;height:auto;display:block}a{color:inherit;text-decoration:none}.text-meta{letter-spacing:.08em;color:var(--gray);font-size:11px;font-weight:700}.text-label{letter-spacing:.05em;color:var(--gray);font-size:12px}.tag{letter-spacing:.06em;padding:2px 8px;font-size:11px;font-weight:800;line-height:1.6;display:inline-block}.tag-accent{background:var(--accent);color:var(--ink)}.tag-ink{background:var(--ink);color:var(--white)}.tag-outline{border:var(--rule-thin) solid var(--ink);color:var(--ink);font-size:11px;font-weight:700;display:inline-block}.tag-outline.active{background:var(--ink);color:var(--white)}.box-btn{border:var(--rule-thin) solid var(--ink);color:var(--ink);letter-spacing:.06em;cursor:pointer;background:0 0;padding:4px 14px;font-size:11px;font-weight:700;transition:background .15s,color .15s;display:inline-block}.box-btn+.box-btn{border-left:none}.box-btn:hover,.box-btn.active,.box-btn-solid{background:var(--ink);color:var(--white)}.box-btn-solid:hover{opacity:.85}.rule-thick{height:var(--rule-thick);background:var(--ink)}.rule-thin{height:var(--rule-thin);background:var(--gray-light)}.site-wrapper{flex-direction:column;min-height:100vh;display:flex}.site-main{flex:1}.breadcrumb{border-bottom:var(--rule-thin) solid var(--gray-light);align-items:center;gap:8px;padding:10px 24px;font-size:12px;display:flex}.breadcrumb .sep{color:var(--gray-light)}.breadcrumb .cur{font-weight:700}@media (width<=768px){.hide-mobile{display:none}.breadcrumb{padding:8px 16px}}
+</style></head><body><div class="site-wrapper"><nav class="site-nav" data-astro-cid-wpvy4v7s><a href="/" class="site-logo" data-astro-cid-wpvy4v7s>ROBIN</a><div class="nav-right" data-astro-cid-wpvy4v7s><div class="nav-links" data-astro-cid-wpvy4v7s><a href="/" class="box-btn" data-astro-cid-wpvy4v7s>产品</a><a href="/blog" class="box-btn active" data-astro-cid-wpvy4v7s>博客</a><a href="/about" class="box-btn" data-astro-cid-wpvy4v7s>关于</a></div><a href="/en/blog/remove-linux-and-run-llm-directly-on-hardware/" class="lang-switch box-btn" data-other-lang="en" data-astro-cid-wpvy4v7s>EN</a></div></nav><script type="module">document.querySelector(`.lang-switch`)?.addEventListener(`click`,e=>{let t=e.currentTarget;localStorage.setItem(`robin-lang`,t.dataset.otherLang??`zh`)});</script><main class="site-main"><div class="breadcrumb" data-astro-cid-tldeq5d5><a href="/blog" data-astro-cid-tldeq5d5>博客</a><span class="sep" data-astro-cid-tldeq5d5>/</span><span class="cur" data-astro-cid-tldeq5d5>AI</span></div><div class="post-header" data-astro-cid-tldeq5d5><div class="post-meta" data-astro-cid-tldeq5d5><span class="tag tag-ink" data-astro-cid-tldeq5d5>AI</span><span class="text-meta" data-astro-cid-tldeq5d5>2026 / 12 / 27</span><span class="text-meta" data-astro-cid-tldeq5d5>约 18 分钟阅读</span></div><h1 class="post-title" data-astro-cid-tldeq5d5>remove-linux-and-run-llm-directly-on-hardware</h1><div class="post-tags" data-astro-cid-tldeq5d5><span class="tag-outline" data-astro-cid-tldeq5d5>大模型</span><span class="tag-outline" data-astro-cid-tldeq5d5>Linux</span><span class="tag-outline" data-astro-cid-tldeq5d5>操作系统</span></div></div><div class="post-body" data-astro-cid-tldeq5d5><article class="post-content" data-astro-cid-tldeq5d5><h1 id="删掉-linux-直接在硬件上跑大模型">删掉 Linux 直接在硬件上跑大模型</h1>
+<p><img src="/assets/images/remove-linux-and-run-llm-directly-on-hardware-summary.png" alt="知识点总结"></p>
+<p>一个 50KB 的内核，冷启动不到 0.1 秒就能和你聊天。</p>
+<h2 id="摘要">摘要</h2>
+<p>开源项目 llm.asm 用纯汇编写了一个可启动的操作系统，不要 Linux、不要 libc，开机直接在硬件上跑 Qwen3-0.6B，同款 CPU 上解码比它自己的 Linux 版快 11%~15%。本文拆解它的完整思路，以及这份提速真正来自哪里。</p>
+<h2 id="背景与问题">背景与问题</h2>
+<p>今天在一台服务器上跑大模型，软件栈通常是这样叠起来的：固件 → Linux 内核 → glibc → Python → PyTorch 或 llama.cpp → 模型。每一层都有它存在的理由，但对“只想让一个模型尽快吐出下一个 token”这件事来说，很多层其实用不上：多用户、进程隔离、文件系统、网络协议栈、各种驱动……</p>
+<p>llm.asm 的作者问了一个很极端的问题：<strong>如果整台机器只干推理这一件事，操作系统还需要存在吗？</strong></p>
+<p>项目分了几个阶段。Phase 1 是一个跑在 Linux 上的推理引擎，纯 x86-64 汇编，不依赖 libc，二进制只有 33KB 左右，在 AMD EPYC 7642 上跑 Qwen3-0.6B（Q8_0 量化）已经比 llama.cpp 的 CPU 版快 18%~36%。Phase 2（目录 02-baremetal-os）更进一步：把 Linux 也拿掉，直接做成一个能开机的操作系统。</p>
+<p>这个系统的规格如下：</p>
+<ul>
+<li>内核体积 50,668 字节，其中包含一个约 5KB 的 USB 键盘驱动；</li>
+<li>在 KVM 里冷启动 74~94 毫秒就进入 <code>asm-llm&gt;</code> 对话提示符，所有 CPU 核心全部上线；</li>
+<li>和 Phase 1 的输出逐 token、逐字节完全一致，1 到 32 个 vCPU 都验证过；</li>
+<li>模型权重约 614MB，开机时直接从物理内存“绑定”，不做任何拷贝。</li>
+</ul>
+<h2 id="核心思路一台只会推理的电脑需要什么">核心思路：一台只会推理的电脑需要什么</h2>
+<p>把操作系统删掉之后，原本由 Linux 代劳的事情一件都少不了，只是全部要自己用汇编重新写一遍。llm.asm 的做法是只保留推理真正需要的最小集合，总共 4,167 行系统代码，加上与 Phase 1 共用的数学、矩阵乘法、分词器、Transformer 汇编模块。</p>
+<h3 id="1-启动直接进-64-位长模式">1. 启动：直接进 64 位长模式</h3>
+<p>内核按 Multiboot 1 规范打包，QEMU 的 <code>-kernel</code> 参数和 GRUB2 都能直接加载。<code>boot.asm</code> 做的事情很少，但每一步都关键：</p>
+<ul>
+<li>校验 Multiboot 魔数，清零 <code>.bss</code>；</li>
+<li>建立 4 级页表，把 0~4GB 物理内存用 <strong>2MB 大页</strong>做恒等映射；</li>
+<li>切换进 64 位长模式，安装异常中断表；</li>
+<li>通过 CPUID 确认 AVX2、FMA、F16C 等指令集可用，否则推理内核跑不起来。</li>
+</ul>
+<p>其中第二步，是后面性能差异的关键伏笔。</p>
+<h3 id="2-模型加载零拷贝绑定物理内存">2. 模型加载：零拷贝绑定物理内存</h3>
+<p>Linux 版引擎用 <code>mmap()</code> 把模型文件映射进进程地址空间。裸机版连文件系统都没有，于是换了个思路：让引导程序把模型文件当作一个 Multiboot 模块（QEMU 里就是 <code>-initrd</code> 参数）一起装进内存，内核拿到它的物理地址，校验文件头的 <code>ASML</code> 魔数后直接使用。</p>
+<p>剩下的内存按需切出两块：推理用的临时工作区，以及 KV 缓存池。</p>
+<h3 id="3-多核自己唤醒每一颗-cpu">3. 多核：自己唤醒每一颗 CPU</h3>
+<p>没有操作系统调度器，多线程就得自己从头做。<code>smp.asm</code> 的流程是：</p>
+<ol>
+<li>解析 ACPI 表（RSDP → RSDT/XSDT → MADT），找到所有 CPU 核心；</li>
+<li>在内存低地址放一段 16→32→64 位的跳板代码；</li>
+<li>用本地 APIC 的 INIT-SIPI-SIPI 序列唤醒其余核心，让它们各自跳进 64 位模式，并逐个开启 AVX2/FMA；</li>
+<li>矩阵乘法和注意力计算按行切块，通过无锁、按缓存行隔离的方式分发给所有核心。</li>
+</ol>
+<p>这相当于自己实现了一个只为推理服务的线程池，没有上下文切换，也没有别的进程来抢核。</p>
+<h3 id="4-驱动只写四五个">4. 驱动：只写四五个</h3>
+<p>一台“推理专用机”需要的外设少得可怜：</p>
+<ul>
+<li>COM1 串口：输入输出文字，远程交互全靠它；</li>
+<li>VGA 文本模式 / UEFI 帧缓冲：在屏幕上显示 80×25 的对话界面；</li>
+<li>PS/2 键盘和 USB 键盘：打字用；</li>
+<li>PIT 定时器 + RDTSC：校准时钟，精确统计预填充和解码速度；</li>
+<li>ACPI：关机。</li>
+</ul>
+<p>网卡、硬盘、声卡统统不要。所以它可以在一台<strong>没有硬盘</strong>的虚拟机里运行：作者把内核和模型打包成一个约 661MB 的 ISO，在 Proxmox 上建了一台 0GB 磁盘的虚拟机，12 核旧至强上解码约 55 tok/s。</p>
+<h3 id="5-对话分页-kv-缓存">5. 对话：分页 KV 缓存</h3>
+<p>多轮对话时，前面轮次的 KV 缓存会保留，新一轮只需预填充新输入的 token。KV 缓存被切成每块 32 个位置的小块，按需从共享池里分配，清空对话时再归还，思路和 vLLM 的 PagedAttention 类似。编译时还可以开启最多 4 个会话来回切换。</p>
+<h2 id="到底快了多少快在哪">到底快了多少，快在哪</h2>
+<p>先看数字。同款 AMD EPYC 7642，Qwen3-0.6B Q8_0，34 个提示 token、生成 64 个 token，比较解码速度：</p>
+<table>
+<thead>
+<tr>
+<th>线程数</th>
+<th>llama.cpp（Linux）</th>
+<th>llm.asm Phase 1（Linux）</th>
+<th>llm.asm 裸机版（KVM）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>16.63 tok/s</td>
+<td>20.70 tok/s</td>
+<td>23.46 tok/s</td>
+</tr>
+<tr>
+<td>4</td>
+<td>51.08 tok/s</td>
+<td>69.24 tok/s</td>
+<td>78.17 tok/s</td>
+</tr>
+<tr>
+<td>8</td>
+<td>80.79 tok/s</td>
+<td>103.64 tok/s</td>
+<td>118.97 tok/s</td>
+</tr>
+<tr>
+<td>16</td>
+<td>103.03 tok/s</td>
+<td>121.86 tok/s</td>
+<td>134.94 tok/s</td>
+</tr>
+</tbody>
+</table>
+<p>裸机版比自家的 Linux 版快 11%~15%（逐档算下来是 13.3%、12.9%、14.8%、10.7%），16 线程时比 llama.cpp 快约 31%。要注意的是，裸机版这组数据是在 <strong>KVM 虚拟机里</strong>按 vCPU 数测的；Linux 版和 llama.cpp 的数据 README 只写了同款 EPYC 7642，没有说明是否直接跑在宿主机上，所以这是同款硬件上的对比，不能当成严格的“虚拟机打赢物理机”。</p>
+<p>那么快在哪？直觉上会以为是“没有内核调度、没有系统调用开销”。但作者自己给出的解释更具体：<strong>大页</strong>。</p>
+<p>模型权重有 600 多 MB。Linux 默认用 4KB 的内存页，<code>mmap()</code> 进来的约 614MB 权重要拆成约 15.7 万页，推理时每一层都在大片权重上顺序扫描，TLB（CPU 用来缓存“虚拟地址→物理地址”翻译结果的小缓存）很快装不下，频繁的页表遍历就成了隐形开销。裸机版开机时直接用 2MB 大页映射整片内存，同样的权重只需要约 300 个页表项，这部分开销大幅减少。</p>
+<p>作者在 Phase 1 的文档里也坦率承认了这一点：在 Linux 上把模型放进开启大页的 tmpfs，再把线程绑到固定核心，不改一行代码就能追回大部分差距。社区有人在 issue #66 里用一台至强 Gold 5418Y（单内存条、受内存带宽限制）测过，4~16 线程下仅大页一项就带来约 6%~9% 的提升，Phase 1 与裸机版的差距缩小到 1% 左右（不同机器的内存通道和 NUMA 布局会影响结果）。</p>
+<p>所以更准确的结论是：<strong>删掉 Linux 本身不是魔法，删掉的是 Linux 默认配置下的页表开销。</strong></p>
+<h2 id="面向人群">面向人群</h2>
+<ul>
+<li><strong>做推理优化的工程师</strong>：这是一份把“内存访问才是瓶颈”讲得非常直观的实验，大页这条结论可以直接用到你的线上服务里。</li>
+<li><strong>学操作系统的学生</strong>：从 Multiboot、长模式、页表、ACPI 到多核唤醒，一个能跑起来的完整小内核，比教科书示例更有动力读下去。</li>
+<li><strong>嵌入式和专用设备开发者</strong>：“开机即推理、无硬盘、KVM 里不到 0.1 秒进入对话”对单一用途设备很有吸引力。</li>
+<li><strong>汇编爱好者</strong>：手写 AVX2 量化矩阵乘法，和 PyTorch 输出逐 token 对齐。</li>
+</ul>
+<p>需要说清楚的是，它目前更像一个极限实验：只支持少数几个模型，没有网络和存储，CPU 需要 AVX2，不适合直接拿去替换生产环境的推理服务。</p>
+<h2 id="实践步骤">实践步骤</h2>
+<h3 id="1-准备环境">1. 准备环境</h3>
+<p>需要一颗支持 AVX2 + FMA + F16C 的 x86-64 CPU（老一点的 Sandy/Ivy Bridge 可以用 <code>AVX1=1</code> 编译）。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> apt</span><span style="color:#9ECBFF"> install</span><span style="color:#9ECBFF"> nasm</span><span style="color:#9ECBFF"> binutils</span><span style="color:#9ECBFF"> qemu-system-x86</span></span>
+<span class="line"><span style="color:#B392F0">pip</span><span style="color:#9ECBFF"> install</span><span style="color:#9ECBFF"> numpy</span><span style="color:#9ECBFF"> huggingface_hub</span><span style="color:#6A737D">   # 仅导出权重时需要</span></span>
+<span class="line"><span style="color:#B392F0">git</span><span style="color:#9ECBFF"> clone</span><span style="color:#9ECBFF"> https://github.com/alesha-pro/llm.asm.git</span><span style="color:#E1E4E8"> &amp;&amp; </span><span style="color:#79B8FF">cd</span><span style="color:#9ECBFF"> llm.asm</span></span></code></pre>
+<h3 id="2-导出模型">2. 导出模型</h3>
+<p>先从 Hugging Face 下载 Qwen3-0.6B 的 BF16 权重，再转换成项目自己的 <code>.asmbin</code> 格式：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">mkdir</span><span style="color:#79B8FF"> -p</span><span style="color:#9ECBFF"> models</span></span>
+<span class="line"><span style="color:#B392F0">hf</span><span style="color:#9ECBFF"> download</span><span style="color:#9ECBFF"> Qwen/Qwen3-0.6B</span><span style="color:#9ECBFF"> config.json</span><span style="color:#9ECBFF"> model.safetensors</span><span style="color:#9ECBFF"> tokenizer.json</span><span style="color:#79B8FF"> \</span></span>
+<span class="line"><span style="color:#79B8FF">  --local-dir</span><span style="color:#9ECBFF"> models/qwen3-0.6b-bf16</span></span>
+<span class="line"><span style="color:#B392F0">python3</span><span style="color:#9ECBFF"> scripts/export_weights.py</span><span style="color:#79B8FF"> --model-dir</span><span style="color:#9ECBFF"> models/qwen3-0.6b-bf16</span><span style="color:#79B8FF"> \</span></span>
+<span class="line"><span style="color:#79B8FF">  --out</span><span style="color:#9ECBFF"> models/qwen3-0.6b-q8_0.asmbin</span><span style="color:#79B8FF"> --scale-dtype</span><span style="color:#9ECBFF"> fp16</span></span></code></pre>
+<h3 id="3-编译并启动">3. 编译并启动</h3>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">make</span><span style="color:#9ECBFF"> os</span><span style="color:#9ECBFF"> FAST_Q8=</span><span style="color:#79B8FF">1</span></span>
+<span class="line"><span style="color:#B392F0">make</span><span style="color:#9ECBFF"> os-run</span><span style="color:#9ECBFF"> MODEL=models/qwen3-0.6b-q8_0.asmbin</span><span style="color:#9ECBFF"> SMP=</span><span style="color:#79B8FF">16</span></span></code></pre>
+<p>等价的 QEMU 命令如下，<code>-kernel</code> 是 50KB 的内核，<code>-initrd</code> 是模型：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">qemu-system-x86_64</span><span style="color:#79B8FF"> -enable-kvm</span><span style="color:#79B8FF"> -cpu</span><span style="color:#9ECBFF"> host</span><span style="color:#79B8FF"> -m</span><span style="color:#9ECBFF"> 2G</span><span style="color:#79B8FF"> -smp</span><span style="color:#79B8FF"> 16</span><span style="color:#79B8FF"> \</span></span>
+<span class="line"><span style="color:#79B8FF">  -kernel</span><span style="color:#9ECBFF"> build/asm-llm-os.elf</span><span style="color:#79B8FF"> \</span></span>
+<span class="line"><span style="color:#79B8FF">  -initrd</span><span style="color:#9ECBFF"> models/qwen3-0.6b-q8_0.asmbin</span><span style="color:#79B8FF"> \</span></span>
+<span class="line"><span style="color:#79B8FF">  -nographic</span></span></code></pre>
+<p>看到 <code>asm-llm&gt;</code> 提示符就可以直接对话，输入 <code>/bench</code> 跑内置测速，<code>/think</code> 打开思考模式，<code>/halt</code> 关机。</p>
+<h3 id="4可选打包成可启动-iso">4.（可选）打包成可启动 ISO</h3>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> apt</span><span style="color:#9ECBFF"> install</span><span style="color:#9ECBFF"> grub-pc-bin</span><span style="color:#9ECBFF"> grub-efi-amd64-bin</span><span style="color:#9ECBFF"> grub-common</span><span style="color:#9ECBFF"> mtools</span><span style="color:#9ECBFF"> xorriso</span></span>
+<span class="line"><span style="color:#B392F0">make</span><span style="color:#9ECBFF"> os-iso</span><span style="color:#9ECBFF"> MODEL=models/qwen3-0.6b-q8_0.asmbin</span></span></code></pre>
+<p>生成的 <code>build/asm-llm-os.iso</code> 约 661MB，同时支持 BIOS 和 UEFI 启动，可以挂到虚拟机光驱上，在无硬盘的环境里运行。</p>
+<h3 id="5-不想裸机在-linux-上白拿大页收益">5. 不想裸机？在 Linux 上白拿大页收益</h3>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">make</span><span style="color:#9ECBFF"> inference</span><span style="color:#9ECBFF"> FAST_Q8=</span><span style="color:#79B8FF">1</span><span style="color:#6A737D">   # 先编译 Linux 版引擎 build/asm-llm</span></span>
+<span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> mkdir</span><span style="color:#79B8FF"> -p</span><span style="color:#9ECBFF"> /mnt/llmhuge</span></span>
+<span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> mount</span><span style="color:#79B8FF"> -t</span><span style="color:#9ECBFF"> tmpfs</span><span style="color:#79B8FF"> -o</span><span style="color:#9ECBFF"> huge=always,size=1g</span><span style="color:#9ECBFF"> tmpfs</span><span style="color:#9ECBFF"> /mnt/llmhuge</span></span>
+<span class="line"><span style="color:#B392F0">cp</span><span style="color:#9ECBFF"> models/qwen3-0.6b-q8_0.asmbin</span><span style="color:#9ECBFF"> /mnt/llmhuge/</span></span>
+<span class="line"><span style="color:#B392F0">taskset</span><span style="color:#79B8FF"> -c</span><span style="color:#9ECBFF"> 0-15</span><span style="color:#9ECBFF"> ./build/asm-llm</span><span style="color:#79B8FF"> -m</span><span style="color:#9ECBFF"> /mnt/llmhuge/qwen3-0.6b-q8_0.asmbin</span><span style="color:#79B8FF"> --chat</span><span style="color:#79B8FF"> -t</span><span style="color:#79B8FF"> 16</span></span></code></pre>
+<p>这一步对其他 CPU 推理引擎同样值得一试。</p>
+<h2 id="结尾一张收藏清单">结尾：一张收藏清单</h2>
+<ul>
+<li>瓶颈先看内存：大模型 CPU 推理是在大片权重上反复扫描，页表和 TLB 开销不可忽视；</li>
+<li>裸机提速 11%~15%，大头来自 2MB 大页，而不是“没有操作系统”本身；</li>
+<li>想要同样收益，先试试大页 tmpfs + 绑核，零代码改动。</li>
+</ul>
+<p>项目地址：github.com/alesha-pro/llm.asm</p>
+</article><aside class="post-sidebar" data-astro-cid-tldeq5d5><div class="sidebar-block" data-astro-cid-tldeq5d5><p class="sidebar-label" data-astro-cid-tldeq5d5>Robin</p><p class="sidebar-author" data-astro-cid-tldeq5d5>Robin</p><p class="sidebar-author-desc" data-astro-cid-tldeq5d5>自由职业者</p></div><div class="sidebar-block" data-astro-cid-tldeq5d5><p class="sidebar-label" data-astro-cid-tldeq5d5>标签</p><div class="sidebar-tags" data-astro-cid-tldeq5d5><span class="sidebar-tag" data-astro-cid-tldeq5d5>大模型</span><span class="sidebar-tag" data-astro-cid-tldeq5d5>Linux</span><span class="sidebar-tag" data-astro-cid-tldeq5d5>操作系统</span></div></div></aside></div><div class="post-nav" data-astro-cid-tldeq5d5><a href="/blog/claude-bughunter-turns-681-vulnerability-reports-into-bug-hunting-skills" class="post-nav-link post-nav-prev" data-astro-cid-tldeq5d5>← 上一篇 claude-bughunter-turns-681-vulnerability-reports-into-bug-hunting-skills</a></div></main><footer class="site-footer" data-astro-cid-jo6i4kqk><span class="copy" data-astro-cid-jo6i4kqk>© 2026 Robin</span><span class="motto" data-astro-cid-jo6i4kqk>总想折腾点啥</span></footer></div><!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;301821033df444ba9b9ca9ac69fdc4ca&quot;}"></script><!-- End Cloudflare Web Analytics --></body></html>
